@@ -1,0 +1,6 @@
+typer
+sqlmodel
+pgvector
+pyyaml
+sqlalchemy
+pydantic
