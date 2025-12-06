@@ -3,6 +3,11 @@ import os
 from pathlib import Path
 from typing import Dict, Any
 
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+
 class Config:
     def __init__(self, config_path: str = "pipeline_config.yaml"):
         self.config_path = config_path
@@ -16,14 +21,21 @@ class Config:
             if root_path.exists():
                 path = root_path
             else:
-                return {} # Return empty or raise error?
+                return {} 
         
         with open(path, "r") as f:
             return yaml.safe_load(f)
 
     @property
     def database_url(self) -> str:
-        return os.getenv("DATABASE_URL", self._config.get("database", {}).get("url"))
+        url = os.getenv("DATABASE_URL")
+        if not url:
+            raise ValueError("DATABASE_URL environment variable is not set")
+        return url
+
+    @property
+    def openai_api_key(self) -> Optional[str]:
+        return os.getenv("OPENAI_API_KEY")
 
     @property
     def images_dir(self) -> Path:

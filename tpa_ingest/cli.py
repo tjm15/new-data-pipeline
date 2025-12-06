@@ -14,8 +14,18 @@ def register(
     """
     Register a PDF file into the system.
     """
+    from .database import engine, create_db_and_tables
+    from .registry import register_document
+    from sqlmodel import Session
+
+    # Ensure tables exist
+    create_db_and_tables()
+
     print(f"Registering {path} for LPA {lpa}")
-    # Call registry.register_document
+    
+    with Session(engine) as session:
+        doc = register_document(path, lpa, type, slug, session)
+        print(f"Successfully registered document: {doc.id} ({doc.slug})")
 
 @app.command()
 def ingest(

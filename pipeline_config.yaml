@@ -1,5 +1,4 @@
-database:
-  url: "postgresql://user:password@localhost:5432/tpa"
+
 
 paths:
   images_dir: "images/"
